@@ -1,4 +1,5 @@
 import json,os,re,sys
+LIM=400
 W=re.compile(r'[^\W_]+')
 M={'happy':('yay','wonderful','delighted','celebrate','glad','sunshine'),'sad':('sorry','hug','comfort','gentle','tissues','heart'),'tired':('rest','nap','cozy','recharge','cheer','pillow'),'anxious':('breathe','steady','safe','calm','slowly','grounded'),'angry':('vent','unfair','fuming','rant','frustrating','steam'),'excited':('thrilling','buzzing','woohoo','eager','ecstatic','hype'),'lonely':('company','together','friend','beside','alone','visit'),'bored':('game','puzzle','adventure','explore','riddle','quest')}
 def ws(s):return W.findall(s)
@@ -29,7 +30,7 @@ for w in ml:
  s=f"{n}, {w}!"+(f" I remember {' '.join(r)}." if r else " I am here for you.")
  if ok(s):p=s;break
 if p is None:p=f"{n}, {ml[0]}!"+(f" I remember {' '.join(r)}." if r else " I am here for you.")+" again"
-if len(p)>400:
+if len(p)>LIM:
  p=f"{n}, {ml[0]} {' '.join(r)}"
  if not ok(p):p+=' again'
 mn=[]
